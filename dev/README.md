@@ -36,7 +36,7 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 `cp` 都の広場、`kyuden`（base/iru 玉座）、`toride`、`tuku`（base/ato、`api` は作業用）、`yakata`（base/ko/tan/kou）、`manz`、`hama`（base/hero）、`umi`（base 嵐/yoru）、`dyr`（base/paleo/yamai/mon）、`jin`（base 皇帝/va/nor/kaeru）、`no`（base/kyo/alex）。
 地図は `map:` med/byz/nor/civ/bari/manz/aft/adr/wat/dyr/via/alx/gre。色分けは `overlayTex`（地形の上にうすくかさねる）。東西に広い所は `PAN` で動かす。
 
-第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。第6章から：`mizu`（ニカイアの西の湖 base 小舟/hiku＝作業「船を引く」/asa 帝国の船/hata 城壁の旗/pel 皇帝の天幕）、`roum:mitu`、`kyuden:oku`。第7章から：`dori`（ドリュラエウムの野 base/sul/asa/en 盾の輪/mizu 水をはこぶ人/kita 本隊/ato らくだ/yoru/oka）、部品 `rakuda()`。第8章から：`natu`（夏の道 base/usi 牛に乗る騎士/ike 川べり/mizu＝作業「水をくむ」/tar タルソス/yoru/yama 山道/arm アルメニアの町/aki アンティオキアを望む）、部品 `hituji()`・`inu()`・`fukuro()`。第9章から：`ant`（アンティオキア base/yagi 城壁の上/otoko 門の外/aki/fuyu/iti/tori＝作業「とりで」/sora 赤い空/pier/tati）。町は `antMachi({kawa:false で川なし})`、雨は `ameM()`（`userData.up(t)` を毎フレームよぶ）。第10〜14章で使い回す。第10章から：`mizube`（base 天幕の会議/yoru 船の橋/asa 丘のうしろ/rid/kati/sisya エジプトの使い）。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
+第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。第6章から：`mizu`（ニカイアの西の湖 base 小舟/hiku＝作業「船を引く」/asa 帝国の船/hata 城壁の旗/pel 皇帝の天幕）、`roum:mitu`、`kyuden:oku`。第7章から：`dori`（ドリュラエウムの野 base/sul/asa/en 盾の輪/mizu 水をはこぶ人/kita 本隊/ato らくだ/yoru/oka）、部品 `rakuda()`。第8章から：`natu`（夏の道 base/usi 牛に乗る騎士/ike 川べり/mizu＝作業「水をくむ」/tar タルソス/yoru/yama 山道/arm アルメニアの町/aki アンティオキアを望む）、部品 `hituji()`・`inu()`・`fukuro()`。第9章から：`ant`（アンティオキア base/yagi 城壁の上/otoko 門の外/aki/fuyu/iti/tori＝作業「とりで」/sora 赤い空/pier/tati）。町は `antMachi({kawa:false で川なし})`、雨は `ameM()`（`userData.up(t)` を毎フレームよぶ）。第10〜14章で使い回す。第10章から：`mizube`（base 天幕の会議/yoru 船の橋/asa 丘のうしろ/rid/kati/sisya エジプトの使い）。第11章から：`tou`（base 塔の下/mitu/niga/hata/asa 朝の通り/nige）。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
 人の `ju:1`＝胸の十字のしるし（`boj` ボエモン、`tanj` タンクレード、`pk` 騎馬の騎士、`ps`・`pb` 歩兵）。東への旅の章では、これを使う。
 
 ## 戦闘で新しくしたこと
@@ -55,6 +55,8 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - 目安（第7章）：動かずに守ると評価A、前へ攻めて出ると敗北、何もしないと敗北。
 - `BATTLES` の `pre`（戦い前のセリフ）には `bg` をつけない（戦場が画面に出なくなる）。
 - 第10章：`yobi:true`＝予備の隊。`yob:1` の部隊は `mov:0` で始まり、ボエモンのボタン「予備の隊を出す」（`doYobi`、1回だけ）で動けるようになる。敵の本隊が動いたあと（`F.hon`、3ターンめから）に出すと、そのターン味方はみな攻+3（`amb`）、敵は守-2。早いと効果なし。`kill:['ri']` でリドワーンを退ければ勝ち。
+- 第11章：`mode:'sleep', m1:'起きたあとの mode'`＝眠っている敵（動かず、反撃せず、攻撃+3。戦いの音で2マス以内が目をさます `wakeU`）。`quiet:true`＝静かな終わり方（「勝利」の文字も曲も出さず、敵も消えない）。第15章でも使う。
+- 目安（第11章）：左の道から攻めて7ターン・評価A、何もしないと敗北。
 
 ## 曲の使い方（km さんの決定）
 - 「政敵」（`bgm:'senate'`、marble.mp3）は、**ボエモンの味方の立場の人が、裏切りを企てている場面だけ**に使う（第2章の給料の場面、第6章のひそかな話し合い）。病気や死の静かな場面は `bgm:'off'`（無音）。
