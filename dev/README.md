@@ -17,6 +17,7 @@ python3 -m http.server 8765     # このフォルダで起動
 python3 tests/shots.py 場面,変化,ミリ秒 ...
 python3 tests/story.py 章番号 [pre|post]
 python3 tests/bot.py 章番号 [attack|hold|end]
+python3 tests/por.py 立ち絵の名前,…   # /tmp/por.png
 python3 tests/rec.py            # [] なら、関係図の文字の重なりなし
 ```
 - `end`＝ターン終了だけ（負けるか、評価Dになるはず。決着がつかないときは敵の `mode` を直す）。
@@ -41,12 +42,18 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - `BATTLES` の `tx:{マス:説明}`：マスの説明を戦いごとに変える。
 - 第1章：2ターンめに味方の右がにげ、3ターンめにシケルガイタが来て、親衛隊の息が切れる。4ターンめにやとわれた兵が去り、5ターンめにパレオロゴスが来る。6ターンめから敵の全員が前へ、9ターンめから皇帝も前へ出る（何もしないで決着がつかなくなるのをふせぐ）。
 
+- 第2章：`feint:true, feintBy:'部隊のid', feintW:u=>…`＝「退くふりをする」。`feintW` の部隊だけが下がる。敵の `chase:1, mode:'wait'` は追いかけ、`chaseT`（4）ターンめまではおとりだけをねらう。`capt:'I', captN:2`＝陣に2部隊で勝ち。
+- 弓の部隊の `um:1`（`sling:true` といっしょに）：馬をねらう。当たった騎馬は移-2、突撃もできなくなる（`lame`）。
+- 目安（第2章）：おとりを使って右の4部隊で陣へ進むと評価B（4ターン）、何もしないと失敗。
+
 ## 記録
 - 関係図の名前の上（`y`）には、もとのつづり、または読みを書く。`col` は、赤＝ノルマン、青＝ビザンツ、緑＝トルコ系、金＝そのほか。
 - セーブは localStorage `bohemond_v1`、デバッグは `?debug=1`。
 
 ## 章を1つ足す手順
-1. `src.html` に書き足す。足す所：`KN`/`NB`/`ON`（人）、`POLY`・`R.xxx`・`labels`・`CAM`・`PAN`・`TEXV`（地図）、`scXxx` と `SCN`（場面。`cams` には必ず `base` を入れる）、`POR` と `NAMES`（立ち絵）、`PEOPLE`・`CHART`・`EVENTS`・`YOMI`（記録）、`CHn`（台本）、`WORKS.xxx`（作業）、`BATTLES`（戦闘）、`CH`（章の一覧。前の章の `next` も直す）。
+1. `chapters/chN.py` を作り、`dev/` で `python3 chapters/chN.py` を1回だけ実行する（道具は `chapters/lib.py`、見本は `chapters/ch2.py`）。足す所：人（`kn` `nb` `on` `ht`）、場面（`scene`。`cams` には必ず `base` を入れる）、地図（`mapv`）、立ち絵（`por`）、記録（`people` `chart` `events` `yomi`）、台本（`story`）、作業（`works`）、戦闘（`battle`）、章の一覧（`chapter`。前の章の `next` も直る）。直すときは `src.html` と `chN.py` の両方を直す。
 2. テストをして、写真を目で見る。エラーや、勝てない・決着がつかない戦いがあるときは push しない。
 
 気をつけること：答えを作業の前に見せない。同じ操作は3回まで。死や処刑は短く静かに。どちらの宗教も、悪や正しさとして描かない。「異教徒」などの言葉は当時の人のセリフだけ。伝説は「伝えられる」。ひらがな多め。
+
+章の番号のセーブの名前：戦いのある章は `BATTLES` の id、ない章は `story章番号`。戦いの見出しを「勝利」にしないときは `winH`。

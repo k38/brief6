@@ -7,7 +7,7 @@ async def main():
     pg=await b.new_page(viewport={'width':390,'height':760})
     pg.on('pageerror',lambda e:print('ERR',e,flush=True))
     await pg.goto('http://localhost:8765/test.html');await pg.wait_for_timeout(800)
-    await pg.evaluate("()=>localStorage.setItem('bohemond_v1',JSON.stringify({clear:{dyrr:true},best:{},seen:{ev:{},pp:{},intro:1}}))")
+    await pg.evaluate("()=>localStorage.setItem('bohemond_v1',JSON.stringify({clear:Object.fromEntries(['dyrr','larissa','story3','story4','nikaia','story6','dorylaion','story8','story9','mizuumi','tou','story12','antiochia','story14','jerusalem','story16','harran','story18','dyrr2','story20'].map(k=>[k,true])),best:{},seen:{ev:{},pp:{},intro:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500)
     S=lambda f:pg.screenshot(path=f'/tmp/r_{f}.png');J=lambda q:pg.evaluate("q=>document.querySelector(q).dispatchEvent(new MouseEvent('click',{bubbles:true}))",q)
     await pg.click('#bR');await pg.wait_for_timeout(800);await S('rel1')
