@@ -56,6 +56,7 @@ async def main():
         try:
           if 'stake' in bt and MODE=='fire': await btn('stake');print('  火をつけた');await pg.wait_for_timeout(4500);await shot(T+'_burn.png');continue
           if 'yobi' in bt and MODE!='hold' and st[3]>=4: await btn('yobi');print('  予備を出した',st[3]);await pg.wait_for_timeout(2500);continue
+          if 'ume' in bt and MODE!='hold': await btn('ume');print('  うめた',st[3]);await pg.wait_for_timeout(900);continue
           if 'feint' in bt and MODE!='hold': await btn('feint');print('  退くふり');await pg.wait_for_timeout(2500);continue
           a='atk' if 'atk' in bt else 'pila' if 'pila' in bt else None
           if a:
