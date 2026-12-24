@@ -1,0 +1,3 @@
+#!/bin/bash
+# sheet.sh 出力 場面,変化,ミリ秒 ...
+cd /home/claude/repos/brief6/dev; O=$1;shift;python3 tests/shots.py "$@" 2>&1|tail -5;python3 tests/sheet.py $O $(for a in "$@";do echo $a|awk -F, '{print "/tmp/a_"$1"_"$2".png"}';done)
