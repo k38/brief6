@@ -42,12 +42,12 @@ people(""" kefalas:{n:'レオン・ケファラス',y:'Leo Kephalas',k:'ラリ�
  kamyres:{n:'カミュレス',y:'Kamyres',k:'セルジューク朝の将軍',t:'スルタンのスライマーンが、アレクシオスを助けるために送った、およそ7000人の兵をひきいた。',ch:2,col:'#3fc0a8'},
  suley:{n:'スライマーン',y:'Suleiman',k:'小アジアのセルジューク朝の君主',t:'ニカイアを都にした。アレクシオスとは、争いながらも約束をむすび、兵を貸した。このあと、息子のクルチ・アルスラーンがあとをつぐ。',ch:2,grp:1}""")
 rep("seljuk:mon_(","suley:mon_(`<circle cx=\"70\" cy=\"78\" r=\"30\" fill=\"none\" stroke=\"#e8c458\" stroke-width=\"4\"/><path d=\"M52 66 L88 90 M88 66 L52 90 M70 54 V102\" stroke=\"#f4efe2\" stroke-width=\"4\"/>`,'#1a5a54','#e8c458'),\n seljuk:mon_(")
-chart(""" {h:850,nodes:{alexios:[180,240],boemon:[180,540],robert:[65,700],kefalas:[60,400],melis:[60,80],kamyres:[300,200],suley:[295,50],venezia:[300,400]},rels:[
+chart(""" {h:850,nodes:{alexios:[180,240],boemon:[180,540],robert:[65,700],kefalas:[75,360],melis:[60,80],kamyres:[300,200],suley:[295,50],venezia:[300,400]},rels:[
   {a:'suley',b:'kamyres',l:'兵を送る',ev:'turk',t:'スライマーンは、およそ7000人の兵を貸した。'},
   {a:'alexios',b:'kamyres',l:'手を組む',m:.5,ev:'turk',t:'小アジアでは土地を争う相手だったが、ノルマン人と戦うために助けをたのんだ。'},
   {a:'alexios',b:'melis',l:'旗をあずける',ev:'laris',t:'皇帝のしるしを持ったおとりを見て、ボエモンは、そこに皇帝がいると思いこんだ。'},
   {a:'alexios',b:'kefalas',l:'助けに行く',m:.45,ev:'siege',t:'ケファラスは半年のあいだ、皇帝が来るのを信じて町を守った。'},
-  {a:'boemon',b:'kefalas',l:'町をかこむ',m:.6,ev:'siege',t:'ボエモンは攻める道具も使ったが、町は落ちなかった。'},
+  {a:'boemon',b:'kefalas',l:'町をかこむ',m:.68,ev:'siege',t:'ボエモンは攻める道具も使ったが、町は落ちなかった。'},
   {a:'alexios',b:'boemon',l:'3度めの対決',m:.6,ev:'laris',t:'2度つづけて負けたアレクシオスが、はじめてボエモンに勝った。'},
   {a:'alexios',b:'venezia',l:'商売の特別な約束',m:.6,ev:'kane',t:'ヴェネツィアの商人は、帝国の中で税をはらわずに商売ができるようになった。かわりに、海から皇帝を助けた。'},
   {a:'boemon',b:'robert',l:'お金をたのみに',m:.5,ev:'kane',t:'兵の給料をはらうため、ボエモンは父のいるイタリアへもどった。'}]}""")
