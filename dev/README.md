@@ -36,6 +36,9 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 `cp` 都の広場、`kyuden`（base/iru 玉座）、`toride`、`tuku`（base/ato、`api` は作業用）、`yakata`（base/ko/tan/kou）、`manz`、`hama`（base/hero）、`umi`（base 嵐/yoru）、`dyr`（base/paleo/yamai/mon）、`jin`（base 皇帝/va/nor/kaeru）、`no`（base/kyo/alex）。
 地図は `map:` med/byz/nor/civ/bari/manz/aft/adr/wat/dyr/via/alx/gre。色分けは `overlayTex`（地形の上にうすくかさねる）。東西に広い所は `PAN` で動かす。
 
+第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。
+人の `ju:1`＝胸の十字のしるし（`boj` ボエモン、`tanj` タンクレード、`pk` 騎馬の騎士、`ps`・`pb` 歩兵）。東への旅の章では、これを使う。
+
 ## 戦闘で新しくしたこと
 - 部隊の `lan:1`：槍をかかえた突撃。3マス以上走ってから攻めると 攻+3（`CHG`）。
 - 部隊の `axe:1`：大きなおの。騎馬に 攻+3。`tired:1` になると、なくなる。
