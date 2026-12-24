@@ -40,6 +40,7 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - 第14章から：教会の中（`scDare` の `kyo(q)`）、組み立て中の攻城塔（`maa`）、門の前の別れ（`wak`）がある。教会の柱は影を落とさない（壁に変な影が出るため）。手に持つ物は、人の子ではなく場面に置く（人の大きさで拡大されて浮く）。
 - 第15章から：エルサレムの部品 `jouE`（石の城壁）`touE`（塔）`haE`（平らな屋根の家）`iwaD`（岩のドーム）`erMachi`（丘から見る町）`koutou`（攻城塔）。長い衣の人（総督など）は `nb` に書く（`ht` だと麦わら帽子になる）。
 - 第16章から：山あいの谷（`scTora` の `tani`。丘は x=±5.3 より内側に置かないと、スマホの画面に入らない）、城の一室（`rou`）、夜の谷を走る兵（`api.hasiru`）。アンティオキアの門の前は `dare:wak` を使い回す。知らない人の種類を `rider` にわたすと麦わら帽子の人になるので、写真で確かめる。
+- 第17章から：はちの巣の形の家 `hatiE`、川べり `kawa`、夜の列（`har:yami`）。夜の戦いの `nightK` は、大きいほど明るい（0.46 くらい）。結果の見出し `winH` は4〜5文字だと1行に入る。
 第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。第6章から：`mizu`（ニカイアの西の湖 base 小舟/hiku＝作業「船を引く」/asa 帝国の船/hata 城壁の旗/pel 皇帝の天幕）、`roum:mitu`、`kyuden:oku`。第7章から：`dori`（ドリュラエウムの野 base/sul/asa/en 盾の輪/mizu 水をはこぶ人/kita 本隊/ato らくだ/yoru/oka）、部品 `rakuda()`。第8章から：`natu`（夏の道 base/usi 牛に乗る騎士/ike 川べり/mizu＝作業「水をくむ」/tar タルソス/yoru/yama 山道/arm アルメニアの町/aki アンティオキアを望む）、部品 `hituji()`・`inu()`・`fukuro()`。第9章から：`ant`（アンティオキア base/yagi 城壁の上/otoko 門の外/aki/fuyu/iti/tori＝作業「とりで」/sora 赤い空/pier/tati）。町は `antMachi({kawa:false で川なし})`、雨は `ameM()`（`userData.up(t)` を毎フレームよぶ）。第10〜14章で使い回す。第10章から：`mizube`（base 天幕の会議/yoru 船の橋/asa 丘のうしろ/rid/kati/sisya エジプトの使い）。第11章から：`tou`（base 塔の下/mitu/niga/hata/asa 朝の通り/nige）。第12章から：`kako`（base 城壁の上から見る大軍/hara 飢えた通り/nawa 縄/mon＝作業「門をしめる」/phil 皇帝の陣/moe 燃える家/kyo 教会/ker ケルボガの天幕）。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
 人の `ju:1`＝胸の十字のしるし（`boj` ボエモン、`tanj` タンクレード、`pk` 騎馬の騎士、`ps`・`pb` 歩兵）。東への旅の章では、これを使う。
 
@@ -65,6 +66,8 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - 第13章：1ターンに2隊ずつ橋から出る（`turnAN` の `spawnU`、置けないときは `HAN13` の順にさがす）。予備の大将は `mov:0` で始め、5ターンめに `mov:4`。火は `setTile(x,3,'y')`（通れないマス、2ターンで消える。人のいるマスには置かない）。ドゥカークの隊は `dam:1`、7ターンめに `leaveU` で去り、のこった敵の守りが1下がる。
 
 - 第15章：攻城塔の部隊（`kind:'tower'`、`noatk`、`vip`）。`vipAt:'u'` のマスに着くと終わり、`vipWho` は塔のid。`mov` はとなりの味方が2部隊以上で2、ほかは1（`Object.defineProperty`）。`ume:true` で、となりの空ぼり（`X`）を「石でうめる」（`e` になる）。火の玉は `turnER`。
+
+- 第17章：味方をにがす戦い（`esc:3`＝にがす部隊の数、`escLose`、部隊に `ref:1,noatk:1`、出口は `u`）。出口に着いた部隊は `leaveU` で去り、戦意の計算では「のこった」に数える。負けの説明は `vipLose` と `vipHist` に書く。
 
 ## 曲の使い方（km さんの決定）
 - 「政敵」（`bgm:'senate'`、marble.mp3）は、**ボエモンの味方の立場の人が、裏切りを企てている場面だけ**に使う（第2章の給料の場面、第6章のひそかな話し合い）。病気や死の静かな場面は `bgm:'off'`（無音）。
