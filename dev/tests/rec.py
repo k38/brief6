@@ -13,6 +13,7 @@ async def main():
     await pg.click('#bR');await pg.wait_for_timeout(800);await S('rel1')
     await pg.evaluate("()=>{document.querySelector('#rbody').scrollTop=9999}");await pg.wait_for_timeout(300);await S('rel1b')
     # 名前・ふりがな・線の名前の重なりを調べる
+    assert await pg.locator('.chips button').count()>=10,'関係図が出ていない（CHARTの人がPEOPLEにいない？）'
     print(await pg.evaluate("()=>{const o=[];document.querySelectorAll('.chips button').forEach((_,i)=>{document.querySelectorAll('.chips button')[i].click();const T=[...document.querySelectorAll('.chart .nn,.chart .ny,.chart .lb rect')].map(e=>[e.textContent||e.parentNode.textContent,e.getBoundingClientRect(),e.parentNode]);for(let a=0;a<T.length;a++)for(let c=a+1;c<T.length;c++){if(T[a][2]===T[c][2])continue;const p=T[a][1],q=T[c][1];if(p.left<q.right-1&&q.left<p.right-1&&p.top<q.bottom-2&&q.top<p.bottom-2)o.push(i+':'+T[a][0]+'×'+T[c][0]);}T.forEach(t=>{if(t[1].left<0||t[1].right>390)o.push(i+':はみ出し '+t[0]);});});return o}"))
     await S('rel2');await pg.click('.chips button[data-c="1"]');await pg.wait_for_timeout(300)
     await J('.nd[data-p=boemon]');await pg.wait_for_timeout(500);await S('per');await J('.rsx')
