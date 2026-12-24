@@ -36,7 +36,7 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 `cp` 都の広場、`kyuden`（base/iru 玉座）、`toride`、`tuku`（base/ato、`api` は作業用）、`yakata`（base/ko/tan/kou）、`manz`、`hama`（base/hero）、`umi`（base 嵐/yoru）、`dyr`（base/paleo/yamai/mon）、`jin`（base 皇帝/va/nor/kaeru）、`no`（base/kyo/alex）。
 地図は `map:` med/byz/nor/civ/bari/manz/aft/adr/wat/dyr/via/alx/gre。色分けは `overlayTex`（地形の上にうすくかさねる）。東西に広い所は `PAN` で動かす。
 
-第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。第6章から：`mizu`（ニカイアの西の湖 base 小舟/hiku＝作業「船を引く」/asa 帝国の船/hata 城壁の旗/pel 皇帝の天幕）、`roum:mitu`、`kyuden:oku`。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
+第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。第6章から：`mizu`（ニカイアの西の湖 base 小舟/hiku＝作業「船を引く」/asa 帝国の船/hata 城壁の旗/pel 皇帝の天幕）、`roum:mitu`、`kyuden:oku`。第7章から：`dori`（ドリュラエウムの野 base/sul/asa/en 盾の輪/mizu 水をはこぶ人/kita 本隊/ato らくだ/yoru/oka）、部品 `rakuda()`。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
 人の `ju:1`＝胸の十字のしるし（`boj` ボエモン、`tanj` タンクレード、`pk` 騎馬の騎士、`ps`・`pb` 歩兵）。東への旅の章では、これを使う。
 
 ## 戦闘で新しくしたこと
@@ -51,6 +51,9 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 
 - 第5章：`vipWho:'hero'` が門の前（`z`）に着くと `onVip5`、そのあと `u` へ。9ターンめまでに着かないと助けの敵（`kyuenNK`）が来て、11ターンめから新手がふえる（放置で決着しなくなるのをふせぐ）。`winH` があると、評価Dのときも「勝利」とは出ない。
 - 目安（第5章）：単純に攻めると7ターン・評価B、何もしないと敗北。
+- 第7章：守りぬく戦い（`holdT:7`、`B` に敵が入ると負け）。騎馬の弓兵は `mode:'kite'`（はなれた部隊をねらい、射ては下がる）、槍兵の一部は `mode:'goal'` で陣のまん中をめざす。`I`（水のある所）にいる味方は、`turnDL` で体力がもどる。
+- 目安（第7章）：動かずに守ると評価A、前へ攻めて出ると敗北、何もしないと敗北。
+- `BATTLES` の `pre`（戦い前のセリフ）には `bg` をつけない（戦場が画面に出なくなる）。
 
 ## 曲の使い方（km さんの決定）
 - 「政敵」（`bgm:'senate'`、marble.mp3）は、**ボエモンの味方の立場の人が、裏切りを企てている場面だけ**に使う（第2章の給料の場面、第6章のひそかな話し合い）。病気や死の静かな場面は `bgm:'off'`（無音）。
