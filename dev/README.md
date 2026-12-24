@@ -36,7 +36,7 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 `cp` 都の広場、`kyuden`（base/iru 玉座）、`toride`、`tuku`（base/ato、`api` は作業用）、`yakata`（base/ko/tan/kou）、`manz`、`hama`（base/hero）、`umi`（base 嵐/yoru）、`dyr`（base/paleo/yamai/mon）、`jin`（base 皇帝/va/nor/kaeru）、`no`（base/kyo/alex）。
 地図は `map:` med/byz/nor/civ/bari/manz/aft/adr/wat/dyr/via/alx/gre。色分けは `overlayTex`（地形の上にうすくかさねる）。東西に広い所は `PAN` で動かす。
 
-第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
+第2章から：`lar`（base/mati/suku）、`tes`（base 車/tani/otori/toru/sima/uma）、`jin:kam`・`jin:kyu`、`kyuden:takara`。第3章から：`cler`（base 教皇/pet 民衆の列/rain 夕方の町）、`amal`（base/retsu/manto＝作業/ato/nokori）、`hama:otou`・`hama:tatsu`、`yakata:ani`。第4章から：`miti`（base 街道の列／usi 牛を返す）、`kos`（base 食卓／niku＝作業「肉を焼く」／asa／kura 金貨と絹の部屋）、`kyuden:boe`・`anna`・`isu`・`chika`、`umi:tan`（夜の海峡）。第5章から：`roum`（ルーム・セルジューク朝の宮殿 base/hito/wakare）、`mal`（base/tukai/dan/hasi）、`nik`（ニカイアを見おろす山 base/yoru/kabe 城壁の上/juji 十字軍の側）。作業のとちゅうで場面を変えるときは `show(名,変化)` をよぶ。
 人の `ju:1`＝胸の十字のしるし（`boj` ボエモン、`tanj` タンクレード、`pk` 騎馬の騎士、`ps`・`pb` 歩兵）。東への旅の章では、これを使う。
 
 ## 戦闘で新しくしたこと
@@ -48,6 +48,12 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - 第2章：`feint:true, feintBy:'部隊のid', feintW:u=>…`＝「退くふりをする」。`feintW` の部隊だけが下がる。敵の `chase:1, mode:'wait'` は追いかけ、`chaseT`（4）ターンめまではおとりだけをねらう。`capt:'I', captN:2`＝陣に2部隊で勝ち。
 - 弓の部隊の `um:1`（`sling:true` といっしょに）：馬をねらう。当たった騎馬は移-2、突撃もできなくなる（`lame`）。
 - 目安（第2章）：おとりを使って右の4部隊で陣へ進むと評価B（4ターン）、何もしないと失敗。
+
+- 第5章：`vipWho:'hero'` が門の前（`z`）に着くと `onVip5`、そのあと `u` へ。9ターンめまでに着かないと助けの敵（`kyuenNK`）が来て、11ターンめから新手がふえる（放置で決着しなくなるのをふせぐ）。`winH` があると、評価Dのときも「勝利」とは出ない。
+- 目安（第5章）：単純に攻めると7ターン・評価B、何もしないと敗北。
+
+## 曲の使い方（km さんの決定）
+- 「政敵」（`bgm:'senate'`、marble.mp3）は、**ボエモンの味方の立場の人が、裏切りを企てている場面だけ**に使う（第2章の給料の場面）。病気や死の静かな場面は `bgm:'off'`（無音）。
 
 ## 記録
 - 関係図の名前の上（`y`）には、もとのつづり、または読みを書く。`col` は、赤＝ノルマン、青＝ビザンツ、緑＝トルコ系、金＝そのほか。
