@@ -3593,7 +3593,7 @@ let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});
 function save(){try{localStorage.setItem('bohemond_v1',JSON.stringify(SAVE));}catch(e){}}
 // ---- BGM ----
-const BGM={on:SAVE.snd!==0,ctx:null,tr:{},want:null,live:null,ok:false,vol:.5,src:{battle:'bgm/shields.mp3',story:'bgm/ink.mp3',senate:'bgm/marble.mp3',victory:'bgm/victory.mp3',defeat:'bgm/defeat.mp3'},force:null};
+const BGM={on:SAVE.snd!==0,ctx:null,tr:{},want:null,live:null,ok:false,vol:.5,src:{battle:'bgm/sento.mp3',story:'bgm/ensei.mp3',senate:'bgm/marble.mp3',victory:'bgm/victory.mp3',defeat:'bgm/defeat.mp3'},force:null};
 function bgmTr(k){let t=BGM.tr[k];if(t)return t;const a=new Audio();a.src=BGM.src[k];a.loop=true;a.preload='auto';a.setAttribute('playsinline','');t={a,g:null,tm:0};
  if(BGM.ctx){try{t.g=BGM.ctx.createGain();t.g.gain.value=0;BGM.ctx.createMediaElementSource(a).connect(t.g).connect(BGM.ctx.destination);}catch(e){t.g=null;}}
  if(!t.g)a.volume=0;BGM.tr[k]=t;return t;}
