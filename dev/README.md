@@ -116,4 +116,6 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - **小物**：`komono('名前',[[種類,x,z,向き,大きさ,y,傾き],…])`。種類：taru kara hako fukuro mugi budou ringo maki oke yari tate isi ya kame kura wara tuna sukop kuwa kago hibati。1つの形にまとまるので、描画は1回。
 - **近くのけむり**：`kemuri(g,x,y,z,{…})`。返す関数を update でよぶ。
 - **場所の部品（第10〜14章で作った。中身は chapters/b3/bui.js）**：`antKawa(m,q,GC,n)`（antMachi に新しい川・アーチ橋・岸をつける。m を動かす前によぶ。n は場面ごとに変える）、`hasiY(z)`（橋の上の高さ）、`jouUe(q,{key,c,n,nh,ha})`（城壁の上と、見おろす天幕の野）、`tenumi(key,n,at,色)`（遠くの天幕を1つの形に）、`gun(key,L,"f"/"t"/"b")`（遠くの列や軍勢を1つの形に。L=[x,z,向き,馬,y]）、`monA(W,H,T,D)`（開いた門のアーチ）、`toori(q,{sd,k,g,c})`（石だたみの通り）、`juutan(色,色,色,w,d)`、`okaK(…)`（岩と木の丘）、`yamajiro(q)`（山の上の城）、`robaM(horse(…))`（ろば）。key と sd は、場面ごとに別の名前・数にする（形をためて使い回すため）。
+- **場所の部品（第15〜19章で作った。中身は chapters/b4/bui.js）**：`jouEf`・`touEf`・`haEf`・`iwaDf`（切り石だけの城壁・塔・家・岩のドーム。近くで見る形）、`hamabe(q,z,{c,iro,awa,sd})`（砂浜と波うちぎわ。返す関数を update でよぶ）、`taniM`（谷の両がわの丘）、`zaimoku(0/1)`、`marutaF(w)`、`kinbako()`。ひざをつく人は `put(…,'w1:oj28',…,y=-.26)`（足もとを地面の下へ）。
+- **机の高さ**：1.5倍くらいの人に対して、天板の高さは .5 くらい（腰の少し下）。胸の高さにしない。
 - 赤い空（ant:sora）は北を向いた別の景色（町は出ない）。光は地平の側から当て、手前を暗くする。はじめの約4秒、地面がゆれる（動きをへらす設定のときは、ゆれない）。
