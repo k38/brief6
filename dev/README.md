@@ -144,3 +144,11 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - `chapters/fix_1229_a.py`（もう当ててある）。中身は `chapters/b8/`（story・work・battle・nik）。前の形（クルチ・アルスラーンの側）は `chapters/ch5.py`。
 - 相手の側から遊ぶ章は、もうない。スルタンの身の上は、戦いのあとに、とらえた使いの話として見せる。
 - 場面 `nik` に kome（北の陣に食べ物）・supai（とらえた使い、夜）・nawa（南の門の前の縄）を足した。夜は湖の色も `mzI(1)` で暗くする。
+
+## 12/29 台本と画面の見くらべ
+- `chapters/fix_1229_b.py`（もう当ててある）。中身は `chapters/b9/`。全部の行（約500行）を、その場面の画像と見くらべ、合わない所の場面をさしかえた。
+- **`an2`**（アンティオキアを取ったあとの外の景色）：yuu 夕方・nirami にらみ合い・natu 夏・aka 冬、みんな赤い旗・yakou 夜の行軍・ikusa 都の城壁の前。橋の門と塔の旗は `FL`、山の上の城の旗は `mc.userData.siroT`（緑）/`siroB`（赤）で変える。`ant:base` は1097年10月だけに使う。
+- **広間** `hiroma(n)`（noko の中）：kou 公・rusu るす番・kin からの箱・kara だれもいない。
+- 同じ場面で、物だけ変えるもの：`mizu:sou`（帝国の旗があがる前）、`hasi:toji`（門が開く前）、`noko:hama2`（ボエモンがいない浜）、`ant:yagi2`（夕方）。
+- ほかに足したもの：`dare:zen`、`tora:ato`、`futa:yamai`、`kyuden:ray`、`dori:kaku`、`natu:tar0`・`mami`。
+- 城壁の細かい形（`jouBf`・`touBf`）のそばの門は、`monB2f` を使う（`monB2` は戦いの盤用）。
