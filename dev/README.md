@@ -107,3 +107,11 @@ python3 tests/rec.py            # [] なら、関係図の文字の重なりな�
 - **昼の光**：`dayN(g,sun)` を1回よび、見せる変化だけ `g.userData.day=1`。日ざしが強く、空の明かりが弱くなり、雲と、流れる雲のかげが出る。0 なら前のまま。
 - **帝国の町の細かい形**：`jouBf`・`touBf`・`monB2f`・`ishif`・`dokyof`。画面の手前だけに使い、遠くと戦いの盤は、もとの軽い形（`f` のない名前）。
 - `P.base` のように、まとまりごと奥へずらしてある場面がある（ant の base は z -3.6）。地面はずれないよう、`g` に直接入れる。
+
+## 12/28 アンティオキア（ant）の全部の変化の近景と、共通の天幕・火・けむり
+- `chapters/fix_1228_b2.py`（もう当ててある）。
+- **どの場面にも効く部品**：`tento(壁,屋根,o)`（o：0 ふつう、1 遠くの軽い形、'b' 雨にたるんだ形）、`fire(s)`（s が .36 より小さいと、ろうそく・たいまつ用の炎1つ）、`smoke`、`usi`、`mountain`（つぎ目のすき間を直した）。
+- **陣の地面**：`jinti(g,色,{…})`（ふまれた草地）、`nukarumi(g,{mizu,wadati,ame})`（雨のぬかるみ。返す関数を update でよぶと、雨の輪が動く）。
+- **小物**：`komono('名前',[[種類,x,z,向き,大きさ,y,傾き],…])`。種類：taru kara hako fukuro mugi budou ringo maki oke yari tate isi ya kame kura wara tuna sukop kuwa kago hibati。1つの形にまとまるので、描画は1回。
+- **近くのけむり**：`kemuri(g,x,y,z,{…})`。返す関数を update でよぶ。
+- 赤い空（ant:sora）は北を向いた別の景色（町は出ない）。光は地平の側から当て、手前を暗くする。はじめの約4秒、地面がゆれる（動きをへらす設定のときは、ゆれない）。
