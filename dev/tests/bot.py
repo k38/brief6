@@ -8,7 +8,7 @@ DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.
  const rd=es.filter(e=>e.ridge);const weak=u.hp<=u.mhp*(u.ld?.5:.35);let hs=null;MAP.forEach((r,y)=>{const x=r.indexOf('Y');if(x>=0)hs=[x,y];});
  const BF=(ok)=>{const d={},q=[];MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(ok(c)){d[x+','+y]=0;q.push([x,y]);}}));while(q.length){const [x,y]=q.shift();for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!MAP[Y]||!MAP[Y][X]||'QGKR'.includes(MAP[Y][X])||k in d)continue;d[k]=d[x+','+y]+1;q.push([X,Y]);}}return d;};
  /*GATEHOLD*/if(MAP.some(r=>r.includes('k'))&&(u.id==='g1'||u.id==='g2')){const gx=u.id==='g1'?4:3;let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);const q=Math.abs(x-gx)+Math.abs(y-7);if(!b||q<b[2])b=[x,y,q];}return [b[0],b[1]];}
- const V=MAP.some(r=>r.includes('u')),vip=U.find(o=>o.vip&&!o.gone);if(V&&(u.vip||u.ref||(!F.cart&&MAP.some(r=>r.includes('z'))))){const d=BF(c=>c===(F.cart||u.vip||u.ref?'u':'z'));const pick=u.vip||u.ref||((MAP[2].includes('G')||MAP[0].includes('G'))&&u.id==='hero'&&F.turn>2)?2:.45;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=Math.min(9,...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));const s=(d[k]??50)*pick+(u.vip||u.ref?0:D*.8);if(!best||s<best.s)best={s,x,y};}return [best.x,best.y];}
+ const Z=0,V=MAP.some(r=>r.includes('u')),vip=U.find(o=>o.vip&&!o.gone);if((V||Z)&&(u.vip||u.ref||(!F.cart&&MAP.some(r=>r.includes('z'))))){const d=BF(c=>c===(F.cart||u.vip||u.ref?'u':'z'));const pick=u.vip||u.ref||((MAP[2].includes('G')||MAP[0].includes('G'))&&u.id==='hero'&&F.turn>2)?2:.45;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=Math.min(9,...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));const s=(d[k]??50)*pick+(u.vip||u.ref?0:D*.8);if(!best||s<best.s)best={s,x,y};}return [best.x,best.y];}
  const near=U.filter(o=>o.side==='r'&&!o.gone&&!o.ld).sort((a,b)=>hs?Math.abs(a.x-hs[0])+Math.abs(a.y-hs[1])-Math.abs(b.x-hs[0])-Math.abs(b.y-hs[1]):0).slice(0,2);
  /*陣や町のマスをめざす部隊*/if(window.__capt&&window.__capt.ids.includes(u.id)&&!weak){const d=BF(c=>c===window.__capt.c);let b=null;for(const kk of S.R.keys()){const q=d[kk]??99;if(!b||q<b[1])b=[kk,q];}return b[0].split(',').map(Number);}
  for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=l=>l.length?Math.min(...l.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y))):9;let s=D(es)*1.0+(u.ld?.0:.3)*D(rd);if(u.pila>0&&u.hp<u.mhp*.8)s=Math.abs(D(es)-2)*2;
@@ -23,7 +23,7 @@ async def main():
     await pg.evaluate("localStorage.setItem('bohemond_v1',JSON.stringify({clear:{},best:{},seen:{ev:{},pp:{},intro:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500);await pg.add_style_tag(content='#dbgB{display:none!important}')
     await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v=b{CI}]')
-    CAPT={'2':"{c:'I',ids:['hero','c1','c2','tk1']}",'11':"{c:'I',ids:['fu','k1','k3','k2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
+    CAPT={'11':"{c:'I',ids:['fu','k1','k3','k2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
     async def shot(f): await pg.evaluate('()=>{window.__nodraw=0}');await pg.wait_for_timeout(700);await pg.screenshot(path=f);await pg.evaluate('()=>{window.__nodraw=1}')
@@ -37,7 +37,7 @@ async def main():
         await pg.evaluate("()=>document.querySelector('#chap').click()");await pg.wait_for_timeout(300);continue
       if await pg.is_visible('#card.on'):
         t=await pg.inner_text('#card')
-        if 'はじめる' in t: await pg.click('#card button');await pg.wait_for_timeout(1500);continue
+        if 'はじめる' in t or '目標が変わった' in t: await pg.click('#card button');await pg.wait_for_timeout(1500);continue
         print('END',t.replace('\n',' ')[:160]);await pg.screenshot(path=T+'_end.png');break
       st=await pg.evaluate("()=>{const g=window.__gal();return [g.S.phase,g.S.mode,g.S.busy,g.F.turn]}")
       if st[3]!=lt:
