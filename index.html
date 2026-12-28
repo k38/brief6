@@ -2782,11 +2782,11 @@ WORKS.mizubukuro=async function(){
 };
 /* 第9章の作業：とりでを築く */
 WORKS.toride9=async function(){
- const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">アンティオキアの前${t?'　'+t:''}</div>`,TI='<path d="M0 0 h100 v70 h-100z" fill="#a4a85c"/><path d="M0 60 Q30 50 48 60 T100 54" stroke="#5a94b0" stroke-width="7" fill="none"/><path d="M58 6 h42 v36 h-42z" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="3"/><path d="M55 20 h7 v9 h-7z" fill="#5a3a22"/>',TE=(x,y)=>`<path d="M${x-6} ${y+5} l6 -10 l6 10z" fill="#b03028" stroke="#e8dcc0" stroke-width="1"/>`,TR=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 9 Q0 -3 10 9z" fill="#7f9a4c"/><path d="M-4 2 v-11 h8 v11z" fill="#7a5030"/><path d="M-6 -9 h3 v-3 h2 v3 h2 v-3 h2 v3 h3 v2 h-12z" fill="#5a3a22"/></g>`;
- await wkAsk(D(),'とりでを、どこに築く？','敵は、東側の門から出てきては、ボエモンの陣に矢を射て、すぐ町へにげこむ。とりでがあれば、早く気づいて、道をふさげる。赤いのが、ボエモンの陣だ。',[
-  {k:'mae',n:'門の、すぐ目の前',svg:NO2D(TI+TE(30,40)+TE(20,34)+TR(49,28))},
-  {k:'kawa',n:'川のむこうの、安全な所',svg:NO2D(TI+TE(30,40)+TE(20,34)+TR(18,66))},
-  {k:'ok',n:'陣と門のあいだを見わたせる、小さな丘',svg:NO2D(TI+TE(30,40)+TE(20,34)+TR(36,16))}],
+ const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">アンティオキアの前${t?'　'+t:''}</div>`,TI=/* 上が北、右が東 */'<path d="M0 0 h100 v70 h-100z" fill="#a3aa72"/><path d="M0 70 V66 Q30 62 52 66 T100 58 V70z" fill="#8a8a62"/><path d="M0 26 Q26 32 50 23 T100 20" stroke="#5a94b0" stroke-width="6.5" fill="none"/><path d="M-3 33 h43 v31 h-43z" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="3"/><path d="M6 40 h8 v6 h-8z M19 44 h8 v6 h-8z M8 52 h8 v6 h-8z M27 54 h7 v5 h-7z" fill="#a5674c"/><path d="M36.5 43 h7 v9 h-7z" fill="#5a3a22"/><circle cx="10" cy="10" r="8" fill="#1c2444" opacity=".8"/><path d="M10 3 l2.6 4.4 h-5.2z" fill="#ffd25a"/><text x="10" y="15.4" font-size="7.6" font-weight="700" text-anchor="middle" fill="#fff">北</text>',TE=(x,y)=>`<path d="M${x-6} ${y+5} l6 -10 l6 10z" fill="#b03028" stroke="#e8dcc0" stroke-width="1"/>`,TR=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 9 Q0 -3 10 9z" fill="#7f9a4c"/><path d="M-4 2 v-11 h8 v11z" fill="#7a5030"/><path d="M-6 -9 h3 v-3 h2 v3 h2 v-3 h2 v3 h3 v2 h-12z" fill="#5a3a22"/></g>`;
+ await wkAsk(D(),'とりでを、どこに築く？','敵は、東側の門から出てきては、ボエモンの陣に矢を射て、すぐ町へにげこむ。とりでがあれば、早く気づいて、道をふさげる。赤いのが、ボエモンの陣だ。（図は、上が北、右が東）',[
+  {k:'mae',n:'門の、すぐ目の前',svg:NO2D(TI+TE(74,38)+TE(85,44)+TR(53,48))},
+  {k:'kawa',n:'川のむこうの、安全な所',svg:NO2D(TI+TE(74,38)+TE(85,44)+TR(36,13))},
+  {k:'ok',n:'陣と門のあいだを見わたせる、小さな丘',svg:NO2D(TI+TE(74,38)+TE(85,44)+TR(62,60))}],
   {mae:'城壁の上から矢と石がふってくる。築く前に、作っている人がやられてしまう。',kawa:'たしかに安全だが、敵が出てきても、川のむこうからでは間に合わない。'});
  await wkOk(D(),'これだ！','丘の上なら、門が開くのが、すぐに見える。矢はとどきにくく、いざとなれば、陣から助けにも行ける。','とりでを築く');
  show('ant','tori');const A=SC.ant.api;A.reset();
